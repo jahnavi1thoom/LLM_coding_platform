@@ -1,0 +1,463 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050816;
+  --panel: rgba(8, 15, 30, 0.88);
+  --panel-strong: rgba(10, 18, 36, 0.98);
+  --panel-soft: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(125, 211, 252, 0.28);
+  --text: #f8fafc;
+  --muted: #9fb0c7;
+  --accent: #7dd3fc;
+  --accent-strong: #8b5cf6;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, "Segoe UI", "Aptos", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 24%),
+    linear-gradient(180deg, #09101e 0%, #050816 100%);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 20px;
+  background: linear-gradient(180deg, rgba(4, 10, 22, 0.98), rgba(8, 15, 30, 0.96));
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 18px 32px rgba(96, 165, 250, 0.18);
+}
+
+.logoName {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.logoTag {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.newChat {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.22), rgba(139, 92, 246, 0.2));
+  color: #fff;
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.newChat:hover,
+.newChat:focus-visible,
+.quickAction:hover,
+.quickAction:focus-visible,
+.recentItem:hover,
+.recentItem:focus-visible,
+.iconButton:hover,
+.iconButton:focus-visible,
+.sendButton:hover,
+.sendButton:focus-visible {
+  transform: translateY(-1px);
+}
+
+.recentTitle {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.recentList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.recentItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 14px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.recentItem.active {
+  background: rgba(125, 211, 252, 0.08);
+  border-color: var(--line-strong);
+}
+
+.recentTitleText {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.recentPreview {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 28px 28px 24px;
+}
+
+.workspaceHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.workspaceCopy h1 {
+  max-width: 10ch;
+  margin-top: 10px;
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.workspaceCopy p {
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.62;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.workspaceStats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workspaceStats > div {
+  min-width: 140px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+}
+
+.statLabel {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.workspaceStats strong {
+  font-size: 1.02rem;
+}
+
+.chatPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  padding: 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(7, 13, 26, 0.95), rgba(8, 15, 30, 0.88));
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 40px rgba(243, 250, 254, 0.15), 0 20px 70px rgba(2, 6, 23, 0.4);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 8px;
+}
+
+.messageBubble {
+  max-width: min(82ch, 92%);
+  padding: 18px 22px;
+  border-radius: 20px;
+  line-height: 1.7;
+  font-size: 1.06rem;
+}
+
+.messageBubble.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #60a5fa, #8b5cf6);
+  color: #fff;
+}
+
+.messageBubble.assistant {
+  align-self: flex-start;
+  background: rgba(76, 81, 95, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.messageLabel {
+  margin-bottom: 10px;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.messageText {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.userText {
+  font-weight: 600;
+}
+
+.messageBubble .messageText p {
+  margin: 0;
+}
+
+.messageBubble .messageText p + p {
+  margin-top: 0.75rem;
+}
+
+.messageCode {
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #0b1220;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  overflow: auto;
+  white-space: pre;
+  line-height: 1.6;
+  font-size: 0.96rem;
+  font-family: Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.inlineCode {
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.95em;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(8, 17, 31, 0.94);
+  border: 1px solid #ffffff;
+}
+
+.leftIcon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.12);
+  color: var(--accent);
+  font-size: 1rem;
+  flex: 0 0 auto;
+}
+
+.inputContainer input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.inputContainer input::placeholder {
+  color: var(--muted);
+}
+
+.rightIcons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconButton,
+.sendButton {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.iconButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dbe4f0;
+}
+
+.sendButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: 0 12px 22px rgba(96, 165, 250, 0.24);
+}
+
+.sendButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.desktopOnly {
+  display: inline-flex;
+  width: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .appShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .recentList {
+    max-height: 220px;
+  }
+
+  .workspaceHeader {
+    flex-direction: column;
+  }
+
+  .workspaceStats {
+    width: 100%;
+  }
+
+  .quickActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .main {
+    padding: 18px 14px 14px;
+  }
+
+  .workspaceCopy h1 {
+    max-width: 100%;
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .quickActions {
+    grid-template-columns: 1fr;
+  }
+
+  .chatPanel {
+    padding: 14px;
+  }
+
+  .messageBubble {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  .inputContainer {
+    flex-wrap: wrap;
+  }
+
+  .inputContainer input {
+    order: 3;
+    width: 100%;
+    padding-top: 4px;
+  }
+}
